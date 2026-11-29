@@ -26,7 +26,9 @@ const Nav = () => {
 
 
     const isActiveRoute = (route: string) => {
-        return pathname === route
+        // Static hosts may serve /contact, /contact/ or /contact.html.
+        const current = pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1')
+        return current === route
     }
 
     return (

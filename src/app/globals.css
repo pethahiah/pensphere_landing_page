@@ -20,13 +20,21 @@
   }
 }
 
-body {
-  /* background: var(--background); */
-  /* color: var(--foreground); */
-  /* font-family: Arial, Helvetica, sans-serif; */
-   font-family: 'Onest', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif !important;
+/*
+  Match pensphere.ng (Tailwind v3): the body uses Tailwind's default sans
+  stack and only elements with `font-Onest` use Onest, so no body font here.
+
+  Tailwind v4 changed the default border colour to currentColor; v3 used
+  gray-200. Restore the v3 default so inputs and dividers stay light grey.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
 }
 
 /* Hero */
@@ -56,7 +64,6 @@ body {
   flex-direction: row;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 2rem;
   color: white;
   flex: 1;
   flex-wrap: wrap;
@@ -176,6 +183,21 @@ body {
   align-items: flex-start;
   justify-content: flex-start;
   gap: 0.5rem;
+}
+
+@media (min-width: 769px) {
+  .new-footer .top {
+    column-gap: 2rem;
+  }
+}
+
+/* On mobile the bottom row stacks and centres, as on pensphere.ng. */
+@media (max-width: 768px) {
+  .new-footer .bottom .brand {
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1.25rem;
+  }
 }
 
 .new-footer .bottom .brand p {
