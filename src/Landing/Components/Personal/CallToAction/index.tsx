@@ -1,3 +1,4 @@
+import { appLinks } from '@/data/app';
 import { illustrations } from '../../../../assets';
 
 const CallToAction = () => {
@@ -14,14 +15,14 @@ const CallToAction = () => {
                         as your trusted pension remittance partner.
                     </p>
                     <div className="flex flex-row justify-start items-center ">
-                        <a className="bg-white text-az-teal text-sm font-semibold hover:bg-[#E6F4F5] w-full lg:w-fit h-10 rounded font-Onest px-6 lg:flex hidden flex-row justify-between items-center text-nowrap whitespace-nowrap transition-colors" href="https://pensphere.ng/register">
+                        <a className="bg-white text-az-teal text-sm font-semibold hover:bg-[#E6F4F5] w-full lg:w-fit h-10 rounded font-Onest px-6 lg:flex hidden flex-row justify-between items-center text-nowrap whitespace-nowrap transition-colors" href={appLinks.register}>
                             Transform Your Pension Payments Now
                             <svg className='stroke-az-teal ml-4' width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M19.75 11.7261L4.75 11.7261" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                 <path d="M13.7002 5.70149L19.7502 11.7255L13.7002 17.7505" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                         </a>
-                        <a className="bg-white text-az-teal text-sm font-semibold hover:bg-[#E6F4F5] w-full lg:w-fit h-10 rounded font-Onest px-6 flex lg:hidden flex-row justify-between items-center transition-colors" href="https://pensphere.ng/register">
+                        <a className="bg-white text-az-teal text-sm font-semibold hover:bg-[#E6F4F5] w-full lg:w-fit h-10 rounded font-Onest px-6 flex lg:hidden flex-row justify-between items-center transition-colors" href={appLinks.register}>
                             Get started
                         </a>
                         <svg className="mb-12 ml-6" xmlns="http://www.w3.org/2000/svg" width="71" height="65" viewBox="0 0 71 65" fill="none">

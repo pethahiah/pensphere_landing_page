@@ -1,3 +1,4 @@
+import { appLinks } from '@/data/app';
 import Link from 'next/link';
 import { heroImages, icons } from '../../../../assets';
 import ImageCarousel from './ImageCarousel';
@@ -36,7 +37,7 @@ const Hero = () => {
                         shared simultaneously with Pension Fund Administrators (PFAs) and Custodians (PFCs), all from the comfort of your office.
                     </p>
                     <div className="flex flex-row flex-wrap justify-center items-center gap-4 mt-8">
-                        <a className="bg-az-teal text-white h-12 px-8 rounded-full font-bold font-Onest hover:bg-[#0aa7b0] transition-colors flex items-center" href="https://pensphere.ng/register">Get Started</a>
+                        <a className="bg-az-teal text-white h-12 px-8 rounded-full font-bold font-Onest hover:bg-[#0aa7b0] transition-colors flex items-center" href={appLinks.register}>Get Started</a>
                         <Link className="border border-az-teal text-az-teal h-12 px-8 rounded-full font-medium font-Onest hover:bg-[#0898A01A] transition-colors flex items-center" href="/how-it-works">See how it works</Link>
                         <img src={icons.coilArrow} alt="" className="hidden lg:block ml-2" />
                     </div>
