@@ -34,3 +34,7 @@ export const publicRoutes = [
   '/terms',
   '/useragreement',
 ] as const;
+
+// trailingSlash is on, so every page is served at "/path/". Use this for
+// canonicals and the sitemap so crawlers see a single URL per page.
+export const withTrailingSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);

@@ -1,4 +1,5 @@
 'use client'
+import { appLinks } from '@/data/app';
 import { useEffect, useState } from "react";
 import Link from 'next/link'
 
@@ -84,11 +85,11 @@ const Nav = () => {
                 <div className="hidden xl:flex justify-between flex-row">
                     <a
                         className={`w-36 font-Onest text-[18px]text-black flex items-center justify-center`}
-                        href="https://pensphere.ng/login"
+                        href={appLinks.login}
                     >
                         Login
                     </a>
-                    <a className="bg-az-teal text-white w-36 h-10 rounded-full font-normal font-Onest flex items-center justify-center" href="https://pensphere.ng/register">Get Started</a>
+                    <a className="bg-az-teal text-white w-36 h-10 rounded-full font-normal font-Onest flex items-center justify-center" href={appLinks.register}>Get Started</a>
                 </div>
             </div>
             {
@@ -135,8 +136,8 @@ const Nav = () => {
                                     </ul>
                                 </div>
                                 <div className="flex gap-2 justify-between flex-row mb-10">
-                                    <a className=" w-[48%] font-normal text-center font-Onest border border-az-teal flex items-center justify-center" href="https://pensphere.ng/login" onClick={() => setShowNav(false)}>Login</a>
-                                    <a className="bg-az-teal border border-az-teal text-white w-36 h-10 rounded-full font-normal font-Onest flex items-center justify-center" href="https://pensphere.ng/register">Get Started</a>
+                                    <a className=" w-[48%] font-normal text-center font-Onest border border-az-teal flex items-center justify-center" href={appLinks.login} onClick={() => setShowNav(false)}>Login</a>
+                                    <a className="bg-az-teal border border-az-teal text-white w-36 h-10 rounded-full font-normal font-Onest flex items-center justify-center" href={appLinks.register}>Get Started</a>
                                 </div>
                             </div>
                         </div>
