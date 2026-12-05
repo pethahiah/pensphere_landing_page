@@ -1,5 +1,5 @@
 'use client'
-import { appLinks } from '@/data/app';
+import AppCta from '@/components/AppCta';
 import { useEffect, useState } from "react";
 import Link from 'next/link'
 
@@ -83,13 +83,11 @@ const Nav = () => {
                     </li>
                 </ul>
                 <div className="hidden xl:flex justify-between flex-row">
-                    <a
-                        className={`w-36 font-Onest text-[18px]text-black flex items-center justify-center`}
-                        href={appLinks.login}
-                    >
-                        Login
-                    </a>
-                    <a className="bg-az-teal text-white w-36 h-10 rounded-full font-normal font-Onest flex items-center justify-center" href={appLinks.register}>Get Started</a>
+                    <AppCta
+                        signInClassName="w-36 font-Onest text-[18px] text-black flex items-center justify-center"
+                        getStartedClassName="bg-az-teal text-white w-36 h-10 rounded-full font-normal font-Onest flex items-center justify-center"
+                        dashboardClassName="bg-az-teal text-white px-6 h-10 rounded-full font-normal font-Onest flex items-center justify-center whitespace-nowrap"
+                    />
                 </div>
             </div>
             {
@@ -136,8 +134,12 @@ const Nav = () => {
                                     </ul>
                                 </div>
                                 <div className="flex gap-2 justify-between flex-row mb-10">
-                                    <a className=" w-[48%] font-normal text-center font-Onest border border-az-teal flex items-center justify-center" href={appLinks.login} onClick={() => setShowNav(false)}>Login</a>
-                                    <a className="bg-az-teal border border-az-teal text-white w-36 h-10 rounded-full font-normal font-Onest flex items-center justify-center" href={appLinks.register}>Get Started</a>
+                                    <AppCta
+                                        onClick={() => setShowNav(false)}
+                                        signInClassName=" w-[48%] font-normal text-center font-Onest border border-az-teal flex items-center justify-center"
+                                        getStartedClassName="bg-az-teal border border-az-teal text-white w-36 h-10 rounded-full font-normal font-Onest flex items-center justify-center"
+                                        dashboardClassName="bg-az-teal border border-az-teal text-white w-full h-10 rounded-full font-normal font-Onest flex items-center justify-center"
+                                    />
                                 </div>
                             </div>
                         </div>
