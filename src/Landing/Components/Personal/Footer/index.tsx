@@ -1,5 +1,5 @@
 'use client'
-import { appLinks } from '@/data/app';
+import AppCta from '@/components/AppCta';
 import { WhiteLogo } from '../../../../components/Logo';
 // import './footer.scss';
 import { FormEvent, useState } from 'react';
@@ -58,7 +58,7 @@ const Footer = () => {
         pathname.includes('business_app') && (
           <div className='flex flex-col justify-center items-center w-full border-b border-[#FFFFFF1A] mb-[100px] pb-[100px]'>
             <h1 className='text-white font-medium text-[40px] w-10/12 max-w-[620px] text-center'>Open your Azatme account now. It’s fast and easy.</h1>
-            <a href={appLinks.register} className="bg-az-teal h-[50px] text-white mt-10 w-fit font-medium text-sm px-10 font-Onest rounded-md flex items-center">Create an account - It’s free</a>
+            <AppCta showSignIn={false} getStartedLabel="Create an account - It’s free" getStartedClassName="bg-az-teal h-[50px] text-white mt-10 w-fit font-medium text-sm px-10 font-Onest rounded-md flex items-center" />
           </div>
         )
       }
@@ -120,8 +120,7 @@ const Footer = () => {
         <div className="links section">
           <h5 className='text-white text-[16px] font-medium'>Quick Links</h5>
           <ul className='text-[#FFFFFFB2] text-[14px] font-normal space-y-2 mt-4'>
-            <li><a href={appLinks.login}>Login</a></li>
-            <li><a href={appLinks.register}>Get Started</a></li>
+            <AppCta wrap={(link, key) => <li key={key}>{link}</li>} />
             <li><a href="/developers">Developer</a></li>
             <li><a href="/#faqs">FAQs</a></li>
           </ul>
