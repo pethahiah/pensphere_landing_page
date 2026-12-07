@@ -122,7 +122,7 @@ const Footer = () => {
           <ul className='text-[#FFFFFFB2] text-[14px] font-normal space-y-2 mt-4'>
             <AppCta wrap={(link, key) => <li key={key}>{link}</li>} />
             <li><a href="/developers">Developer</a></li>
-            <li><a href="/#faqs">FAQs</a></li>
+            <li><a href="/faqs/">FAQs</a></li>
           </ul>
         </div>
       </div>
