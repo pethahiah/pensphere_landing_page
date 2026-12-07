@@ -1,20 +1,24 @@
-'use client'
-import { useEffect } from "react";
-import { scrollUp } from "../../utils/common";
+import FAQ from "@/Landing/Components/Personal/FAQ";
+import { faqPlainText, faqs } from "@/data/faqs";
 
-const FAQs = () => {
-  useEffect(() => {
-    scrollUp();
-  }, []);
-  return (
-    <div className="flex flex-col w-full">
-      <div className="flex flex-col justify-center w-1/2 my-8 mx-auto">
-        <div className="h-[80vh] m-auto flex flex-col justify-center">
-          <h1 className="mb-4">Coming Soon</h1>
-        </div>
-      </div>
-    </div>
-  );
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ que, ans }) => ({
+    "@type": "Question",
+    name: que,
+    acceptedAnswer: { "@type": "Answer", text: faqPlainText(ans) },
+  })),
 };
 
-export default FAQs;
+export default function FAQs() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
+      <FAQ standalone />
+    </>
+  );
+}
